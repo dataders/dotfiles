@@ -112,7 +112,7 @@ discover_callback() {
     done
   done < <(ss -H -ltnp 2>/dev/null || true)
 
-  url_port="$(url_callback_port)"
+  url_port="${loopback_port:-$(url_callback_port)}"
   if [[ -n "$url_port" && -n "${hosts[$url_port]:-}" ]]; then
     printf '%s %s\n' "${hosts[$url_port]}" "$url_port"
     return 0
@@ -128,6 +128,21 @@ discover_callback() {
     printf '%s %s\n' "${hosts[$best_port]}" "$best_port"
   fi
 }
+
+# Some CLIs (tsh) open their own loopback start page, 127.0.0.1:<port>/<id>,
+# which only 302s to the identity provider. Opened on the Mac, the relay would
+# own that port and answer the start page as if it were the callback, so the
+# CLI never hears back. Follow the redirect here and open the provider instead;
+# the start page's listener stays the callback target.
+loopback_port=""
+if [[ "$url" =~ ^https?://(localhost|127\.0\.0\.1|\[::1\]):([0-9]+)(/|\?|$) ]]; then
+  start_port="${BASH_REMATCH[2]}"
+  next="$(curl -sS --noproxy '*' --max-time 5 -o /dev/null -w '%{redirect_url}' "$url" 2>/dev/null)" || next=""
+  if [[ "$next" =~ ^https?:// && ! "$next" =~ ^https?://(localhost|127\.|\[::1\]) ]]; then
+    url="$next"
+    loopback_port="$start_port"
+  fi
+fi
 
 callback_host=""
 callback_port=""

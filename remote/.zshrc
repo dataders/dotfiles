@@ -13,9 +13,9 @@ fi
 [[ -d "$HOME/.npm-global/bin" ]] && export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Browser-based OAuth (databricks auth login, gh auth login, gcloud auth
-# login, ...) forwards to url-open-relay on the SSH client machine — see
-# ~/.local/bin/xdg-open (repo:remote/bin/xdg-open) and its RemoteForward tunnel
-export BROWSER=xdg-open
+# login, ...) forwards to url-open-relay on the Mac — see
+# ~/.local/bin/xdg-open (repo:remote/bin/xdg-open) and the reverse tunnel
+export BROWSER="$HOME/.local/bin/xdg-open"
 
 # Headless boxes have no D-Bus secret service, so `databricks auth login`
 # can't reach an OS keyring — fall back to storing the OAuth token in
@@ -76,3 +76,18 @@ fi
 [[ -f "$HOME/.local/share/zsh-plugins/fast-syntax-highlighting/F-Sy-H.plugin.zsh" ]] && \
   source "$HOME/.local/share/zsh-plugins/fast-syntax-highlighting/F-Sy-H.plugin.zsh"
 alias source='noglob source'
+
+
+# Claude Code on Bedrock + Mantle (auth: AWS_BEARER_TOKEN_BEDROCK from secrets.zsh).
+# Scoped to this alias so plain `claude` keeps the claude.ai login.
+claude-bedrock() {
+  env \
+    -u AWS_ACCESS_KEY_ID \
+    -u AWS_SECRET_ACCESS_KEY \
+    -u AWS_SESSION_TOKEN \
+    CLAUDE_CODE_USE_BEDROCK=1 \
+    CLAUDE_CODE_USE_MANTLE=1 \
+    AWS_REGION=us-east-1 \
+    ANTHROPIC_DEFAULT_OPUS_MODEL=us.anthropic.claude-opus-5-5 \
+    claude --dangerously-skip-permissions "$@"
+}

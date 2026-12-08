@@ -9,11 +9,13 @@
 # computer-use) need the dotfiles repo and/or macOS apps present, so they're
 # left out.
 
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 approvals_reviewer = "auto_review"
+model_verbosity = "low"
+service_tier = "default"
 
 [shell_environment_policy]
 inherit = "core"
@@ -62,11 +64,41 @@ status_line = [
     "current-dir",
 ]
 status_line_use_colors = true
+screen_reader_detection_done = true
+agents_overview_grouping = "project"
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+"gpt-6.1-sol" = 4
 
 [notice]
 fast_default_opt_out = true
 
 [projects."/home/anders/Developer/duckdb-iceberg"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/internal-analytics"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/vortex-event-analytics"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/fs"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/analytics"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/engineering"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/local-compute-harness"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/dotfiles"]
+trust_level = "trusted"
+
+[projects."/home/anders/Developer/dbt-duckdb"]
 trust_level = "trusted"
 
 [hooks.state]
@@ -80,12 +112,69 @@ trusted_hash = "sha256:00a4e50b8d3d657caa09b33c1b04832b60138a674c388421fd1ccb300
 [hooks.state."/home/anders/.codex/hooks.json:stop:0:0"]
 trusted_hash = "sha256:7c5c3e7f0718ef6d5afbe4d5cc2ef408a99c772fe157c043df6d80b24619fcf1"
 
+[hooks.state."/home/anders/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:6a1aba82c085e881612bb2efd0ddb5aca91296600fd1f53cfe5f4c64cfb17833"
+
+[hooks.state."/home/anders/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:b457a3db2a0797454a27c0f8817cbaf1b0ceff1cca8bd9fedd294a75cc46c06f"
+
+[hooks.state."/home/anders/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:78e7d89fd2f46c4319c13ec55abba869bb1e5c15e362cf3b2f192328be1b48db"
+
+[hooks.state."/home/anders/.codex/hooks.json:session_start:1:0"]
+trusted_hash = "sha256:1cd456a29c2973ae07f9ec3bc7f09b6e1f33d1ee976dd2e8900720596d4960b8"
+
+[hooks.state."/home/anders/.codex/hooks.json:session_end:0:0"]
+trusted_hash = "sha256:b9e1fa49825a25b0defbd53028020daf779faaa4bf4049ac77a4cefd040aa157"
+
+[hooks.state."/home/anders/.codex/hooks.json:user_prompt_submit:1:0"]
+trusted_hash = "sha256:b935bef8c0832c4e2379093e0937b868e2e4aa1fcd286de283ef619d63689112"
+
+[hooks.state."/home/anders/.codex/hooks.json:stop:1:0"]
+trusted_hash = "sha256:50963395ee2ef25d126aae84836297d1c60baeaee96e6bfb4e43bd49209ac1a6"
+
+[hooks.state."/home/anders/.codex/hooks.json:interrupt:0:0"]
+trusted_hash = "sha256:04c62bf4d817884901c847c462a7d305f03484c1c3a775475bb881e41682b926"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:6a1aba82c085e881612bb2efd0ddb5aca91296600fd1f53cfe5f4c64cfb17833"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:b457a3db2a0797454a27c0f8817cbaf1b0ceff1cca8bd9fedd294a75cc46c06f"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:78e7d89fd2f46c4319c13ec55abba869bb1e5c15e362cf3b2f192328be1b48db"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:227cfe4e820ee2a9e90f9fc04f26c2411086eb2f55d66a2c2ccb3a6aeaa82dec"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:session_start:1:0"]
+trusted_hash = "sha256:1cd456a29c2973ae07f9ec3bc7f09b6e1f33d1ee976dd2e8900720596d4960b8"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:session_end:0:0"]
+trusted_hash = "sha256:b9e1fa49825a25b0defbd53028020daf779faaa4bf4049ac77a4cefd040aa157"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:00a4e50b8d3d657caa09b33c1b04832b60138a674c388421fd1ccb30024052b8"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:user_prompt_submit:1:0"]
+trusted_hash = "sha256:b935bef8c0832c4e2379093e0937b868e2e4aa1fcd286de283ef619d63689112"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:7c5c3e7f0718ef6d5afbe4d5cc2ef408a99c772fe157c043df6d80b24619fcf1"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:stop:1:0"]
+trusted_hash = "sha256:50963395ee2ef25d126aae84836297d1c60baeaee96e6bfb4e43bd49209ac1a6"
+
+[hooks.state."/home/anders/Developer/dotfiles/.codex/hooks.json:interrupt:0:0"]
+trusted_hash = "sha256:04c62bf4d817884901c847c462a7d305f03484c1c3a775475bb881e41682b926"
+
 [marketplaces.openai-bundled]
 source_type = "local"
 source = "/home/anders/.codex/.tmp/bundled-marketplaces/openai-bundled"
 
-[plugins."sites@openai-bundled"]
-enabled = true
-
 [plugins."visualize@openai-bundled"]
 enabled = true
+
+[sandbox_workspace_write]
+network_access = true

@@ -1,6 +1,7 @@
 # Place worktrees as siblings of the repo directory
 # e.g. /Users/dataders/Developer/fs.feature-auth
 worktree-path = "{{ repo_path }}/../{{ repo }}.{{ branch | sanitize }}"
+skip-shell-integration-prompt = true
 
 # Rename the cmux tab to "repo · branch" whenever wt switches worktrees.
 [post-switch]
@@ -15,4 +16,3 @@ tab = "[ -n \"$CMUX_SURFACE_ID\" ] && cmux rename-tab \"{{ repo }} · {{ branch 
 # this host uses ext4, where copying target/ would duplicate 30G+ per worktree.
 # Remote boxes share deps via sccache instead (remote/.cargo-config.toml).
 post-start.copy = "[ \"$(uname)\" = Darwin ] && wt step copy-ignored --require-include || true"
-post-start.cargo-profile = "rustup override set beta"

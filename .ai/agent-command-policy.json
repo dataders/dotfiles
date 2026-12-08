@@ -1,0 +1,26 @@
+{
+  "allow": [
+    "ls", "cat", "head", "tail", "wc", "sort", "pwd", "echo",
+    "nl", "date", "awk", "cut", "uniq", "tr", "ps", "pgrep", "lsof", "which",
+    "readlink", "find", "grep", "rg", "stat", "file", "df", "du",
+    "git status", "git log", "git diff", "git show", "git branch",
+    "git rev-parse", "git ls-files", "git ls-tree", "git fetch",
+    "git describe", "git blame", "git ls-remote", "git cat-file",
+    "git add", "git commit", "git checkout", "git switch", "git pull",
+    "git stash", "git merge", "git rebase", "git remote", "git restore",
+    "gh pr view", "gh pr list", "gh pr diff", "gh pr checks",
+    "gh pr status", "gh repo view", "gh repo list",
+    "gh issue view", "gh issue list", "gh run list", "gh run view",
+    "gh run watch", "gh auth status",
+    "cargo build", "cargo check", "cargo test", "cargo fmt --check",
+    "cargo clippy", "cargo metadata", "cargo nextest",
+    "npm test", "npm ci", "npm --version", "node --version",
+    "npm run build", "npm run lint", "npm run test",
+    "uv run", "uvx", "uv sync", "uv add",
+    "wt list", "wt status", "wt switch", "wt merge"
+  ],
+  "deny": [
+    "sudo", "doas", "pip", "pip3", "python3",
+    "rm -rf", "rm -fr", "git reset --hard"
+  ]
+}

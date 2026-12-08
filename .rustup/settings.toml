@@ -1,5 +1,4 @@
 version = "12"
-default_toolchain = "beta-aarch64-apple-darwin"
 profile = "default"
 
 [overrides]

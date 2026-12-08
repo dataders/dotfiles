@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly safe disk reclaim and merged-worktree pruning
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=5m
+Persistent=true
+Unit=lc-disk-reclaim.service
+
+[Install]
+WantedBy=timers.target

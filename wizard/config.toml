@@ -84,3 +84,11 @@ command = "strudel-mcp"
 
 [tui]
 pet = "the-stakeholder"
+
+[marketplaces.personal]
+last_updated = "2026-08-25T19:25:26Z"
+source_type = "local"
+source = "/home/anders/Developer/fs.codex-dbt-charts-agent-plugin-debug/.debug/dbt-charts-marketplace"
+
+[plugins."dbt-charts@personal"]
+enabled = true

@@ -61,7 +61,7 @@
         }
       ],
       "nickname": "peach01",
-      "upload_binary_over_ssh": true
+      "upload_binary_over_ssh": false
     }
   ]
 }

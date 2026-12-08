@@ -9,12 +9,19 @@
 [build]
 rustc-wrapper = "sccache"
 
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
 [env]
 RUST_MIN_STACK = "16777216"
 
 [profile.dev]
 debug = "line-tables-only"
-incremental = true
+# Keep incremental off on remote multi-agent Linux boxes so sccache caches workspace crates
+# (~97% vs ~50% hit rate) and target/debug/incremental/ does not bloat per worktree.
+# Override for a single interactive edit loop with CARGO_INCREMENTAL=1.
+incremental = false
 codegen-units = 16
 opt-level = 1
 

@@ -1,0 +1,35 @@
+[agents]
+agy = "agy"
+claude = "claude"
+codex = "codex"
+roborev = "roborev tui"
+
+[layouts]
+auto_launch_on_add = false
+
+[[layouts.presets]]
+name = "pair"
+arrange = "main-vertical"
+panes = ["agent:claude", ""]
+
+[[layouts.presets]]
+name = "codex"
+arrange = "main-vertical"
+panes = ["agent:codex", ""]
+
+[[layouts.presets]]
+name = "agy"
+arrange = "main-vertical"
+panes = ["agent:agy", ""]
+
+[workspace]
+backend = "rex"
+rex_attach = "auto"
+# 'repo'    = 1 Rex session per repo with 1 tab per worktree
+# 'window'  = 1 tab per worktree inside your current Rex session
+# 'session' = 1 Rex session per worktree
+rex_scope = "repo"
+
+[worktree]
+auto_mkdir = true
+basedir = "~/.kwt/worktrees"

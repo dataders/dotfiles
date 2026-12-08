@@ -1,0 +1,12 @@
+[Unit]
+Description=Safe bounded disk reclaim and merged-worktree pruning for local-compute-harness
+After=network-online.target
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+Environment=PATH=%h/.local/bin:%h/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WorkingDirectory=%h/Developer/local-compute-harness
+ExecStart=%h/.local/bin/uv run --no-project --with pyarrow python -I %h/Developer/local-compute-harness/controllers/harness.py tools disk reclaim --all-safe --apply --disk-path /home
+ExecStartPost=-%h/.local/bin/uv run --no-project --with pyarrow python -I %h/Developer/local-compute-harness/controllers/harness.py tools disk prune-worktrees --repo %h/Developer/fs --github-repo dbt-labs/fs --include-merged-prs --ignore-status-prefix target-head-pr/ --ignore-status-prefix target-origin-main/ --apply --disk-path /home

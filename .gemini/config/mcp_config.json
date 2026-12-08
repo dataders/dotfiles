@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/7e8a07e2-98ed-4c76-8edb-d8a68b55bccc/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT_MCP}"
+      }
+    },
+    "notion-runlayer": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/24736211-1060-47e7-897e-fdf5a531a3d5/mcp"
+    },
+    "slack": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/dcf3b868-a852-4758-97aa-024fb941a173/mcp"
+    },
+    "dbt": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/404ba041-4eb4-4e29-a474-ae38e7899ac9/mcp"
+    },
+    "grep": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/2af56970-3fbd-4f0b-9cd7-562e921c2c99/mcp"
+    },
+    "salesforce": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/70b141cc-940c-4190-8da5-f9cd50d34923/mcp"
+    },
+    "runlayer-docs": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/68a80158-1c82-4a97-b1aa-509703ad4b94/mcp"
+    },
+    "google-sheets": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/ab3aadc4-d6ac-4d92-85d6-cfba5eafc0e1/mcp"
+    },
+    "lucid": {
+      "serverUrl": "https://dbt.runlayer.com/api/v1/proxy/5bcab31b-de80-4be2-a8ea-553d8c365fea/mcp"
+    }
+  }
+}

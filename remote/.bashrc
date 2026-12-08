@@ -20,3 +20,21 @@ fi
 if [[ -z "$ZSH_VERSION" ]] && command -v zsh >/dev/null 2>&1; then
   exec zsh -l
 fi
+
+# Added by dbt installer
+export PATH="$PATH:/home/anders/.local/bin"
+
+# dbt aliases
+alias dbtf=/home/anders/.local/bin/dbt
+
+# Added by dbt installer
+export PATH="$PATH:/tmp/claude-1044/-home-anders-Developer-fs/505cb87c-43c9-42fc-840a-1037fcd2e1da/scratchpad/dbt-nightly"
+
+# dbt aliases
+alias dbtf=/tmp/claude-1044/-home-anders-Developer-fs/505cb87c-43c9-42fc-840a-1037fcd2e1da/scratchpad/dbt-nightly/dbt
+
+# Added by dbt installer
+export PATH="$PATH:/tmp/claude-1044/-home-anders-Developer-fs/fbe608c2-736f-4155-ba51-60334b10ae15/scratchpad/nightly"
+
+# dbt aliases
+alias dbtf=/tmp/claude-1044/-home-anders-Developer-fs/fbe608c2-736f-4155-ba51-60334b10ae15/scratchpad/nightly/dbt

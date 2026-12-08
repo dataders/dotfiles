@@ -32,7 +32,8 @@ remote boxes (`/home/anders`, ext4). The filesystem matters — see "Why it refi
    ```
    Known blind spots that don't show up under `~/Developer` and have been missed
    repeatedly: `~/conductor/workspaces/` (duplicate Rust `target/` copies per workspace),
-   `~/.cache/uv`, `~/.cargo`, `~/.rustup`, colima's VM disk, `~/Library`. If the totals
+   `~/.cache/uv`, `~/.cargo/build` (hashed Cargo build directories), `~/.rustup`,
+   colima's VM disk, `~/Library`. If the totals
    from step 1 aren't explained by what you can see and measure, assume it's Trash (see
    Local Notes) rather than chasing something exotic like APFS snapshots.
 
@@ -67,6 +68,7 @@ remote boxes (`/home/anders`, ext4). The filesystem matters — see "Why it refi
    ```bash
    find ~/Developer ~/conductor -maxdepth 6 -type d -name target 2>/dev/null \
      -exec du -sh {} + | sort -rh
+   du -h -d 3 ~/.cargo/build 2>/dev/null | sort -rh | head -30
    ```
    - Rust: `cargo clean` inside the crate root — same effect as `rm -rf`, idiomatic, and
      doesn't fight a build that holds the directory lock. `rm -rf` is blocked by the
@@ -75,6 +77,10 @@ remote boxes (`/home/anders`, ext4). The filesystem matters — see "Why it refi
    - Loose `*.target` dirs with no worktree of their own: run
      `cargo clean --offline --target-dir <dir>` from any checkout of that repo. It
      deletes exactly that directory.
+   - Newer Cargo builds can also live in hashed directories under `~/.cargo/build/`,
+     outside every `~/Developer` target sweep. Inspect each candidate for `CACHEDIR.TAG`
+     and live build use, then clean the exact directory with
+     `cargo clean --offline --target-dir <dir>` from a matching checkout.
    - Per-worktree `cargo clean` only works because each worktree has its own `target/`.
      Never "fix" disk use by exporting a shared `CARGO_TARGET_DIR`. Then no worktree can
      be cleaned on its own (`cargo clean -p` hits every worktree at once), parallel agents
@@ -224,6 +230,7 @@ Cleanup alone doesn't stop the regrowth. Check these whenever one repo shows man
   on this machine it has always turned out to be accounting lag, not a snapshot hold.
 - Assuming `~/Developer` explains all disk usage — Conductor workspaces and caches
   elsewhere under `$HOME` are common, recurring blind spots.
+- Missing hashed `~/.cargo/build/` directories while sweeping only `target/` paths.
 - Trusting `du -sh */` globs to find nested worktrees — they live under dotdirs
   (`.worktrees/`, `.claude/worktrees/`) that a bare glob won't expand.
 - Calling a branch "unpushed" because `origin/<same-name>` is missing or behind. Agents
