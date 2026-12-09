@@ -59,7 +59,7 @@ Discard pure ML/deep learning or unrelated product announcements.
 
 ### Step 3 — Score (1-10)
 
-For each signal, compute: `score = (strategic x 0.5) + (freshness x 0.3) + (engagement x 0.2)`
+Judge strategic fit for each signal; the scoring script combines it with freshness and engagement using the `WEIGHT_*` constants (0.5 / 0.3 / 0.2). If you score without the script, compute the weighted score in code, not by hand.
 
 **Strategic fit (50%):** 10 = directly about dbt/AE, 7 = adjacent with clear angle, 4 = tangential, 1 = barely relevant
 
@@ -357,7 +357,7 @@ on a scale of 1-10 based on alignment with dbt Labs' content pillars and ICP
 Also suggest: a 1-2 sentence content angle, and recommended content types from:
 Blog post, Social post, Newsletter, Video, Webinar, Short-form, Podcast, Case Study.
 
-Respond as JSON array: [{{"title": str, "strategic_score": int, "content_angle": str, "content_types": [str]}}]
+Return one entry per signal in `signals`, with its title, strategic_score, content_angle and content_types.
 
 Signals:
 {signals_json}"""
@@ -394,19 +394,32 @@ def _engagement_level(engagement: int) -> str:
     return "Low"
 
 
+SCORING_SCHEMA = {{
+    "type": "object", "additionalProperties": False, "required": ["signals"],
+    "properties": {{"signals": {{"type": "array", "items": {{
+        "type": "object", "additionalProperties": False,
+        "required": ["title", "strategic_score", "content_angle", "content_types"],
+        "properties": {{
+            "title": {{"type": "string"}},
+            "strategic_score": {{"type": "integer"}},
+            "content_angle": {{"type": "string"}},
+            "content_types": {{"type": "array", "items": {{"type": "string"}}}},
+        }},
+    }}}}}},
+}}
+
+
 def score_signals_with_api(signals: list[Signal]) -> list[Signal]:
     import json
     signals_json = json.dumps(
         [{{"title": s.title, "summary": s.summary, "pillars": s.pillars}} for s in signals], indent=2)
     client = anthropic.Anthropic()
     response = client.messages.create(
-        model="claude-sonnet-4-20250514", max_tokens=4096,
+        model="claude-sonnet-5-5", max_tokens=16000,
+        output_config={{"format": {{"type": "json_schema", "schema": SCORING_SCHEMA}}}},
         messages=[{{"role": "user", "content": SCORING_PROMPT.format(signals_json=signals_json)}}])
-    response_text = response.content[0].text
-    if "```" in response_text:
-        response_text = response_text.split("```")[1]
-        if response_text.startswith("json"): response_text = response_text[4:]
-    scored_by_title = {{s["title"]: s for s in json.loads(response_text)}}
+    response_text = next(b.text for b in response.content if b.type == "text")
+    scored_by_title = {{s["title"]: s for s in json.loads(response_text)["signals"]}}
     for signal in signals:
         api = scored_by_title.get(signal.title, {{}})
         signal.score = round(
