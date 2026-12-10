@@ -15,6 +15,26 @@
 - Use `rg` for text search, `ast-grep` for syntax patterns, and Serena for symbol meaning across files when available.
 - RTK is optional when installed. Use it for noisy output when a summary is enough. Use raw output for debugging, exact matches, test failures, and quoted evidence. Do not delay work to install or locate RTK.
 
+## Shell & environment
+
+- Avoid `cd X && ...` chains; prefer `git -C`, `env -C`, or absolute paths.
+- Avoid bare `pgrep -f` / `pkill -f` (matches its own shell); use `[x]`-bracketed patterns or captured PIDs.
+- Never edit a running bash script in-place.
+- If `git` or SSH signing hangs on `ssh-agent`, retry with `env -u SSH_AUTH_SOCK`.
+- `BROWSER=xdg-open` relays Okta/Snowflake `externalbrowser` auth to the Mac; do not disable it or treat SSO as blocked.
+- Prefer `~/.local/bin/dbt` (dbt v2) over venv `dbt-core` 1.x; use "dbt" / "dbt v2" in prose rather than "dbt Fusion".
+
+## Git & PRs
+
+- Never infer human approval from `reviewDecision=APPROVED` alone — check reviewer logins via `pulls/<n>/reviews` (bots like Fidget count as `APPROVED`).
+- Use `git merge-tree --write-tree` to test mergeability instead of guessing conflicts; search branches as well as PRs before duplicating work.
+- "rereview" means inspect the current exact head and diff (read-only unless asked to patch); "babysit and merge" means follow checks and the merge queue through verified merge.
+- PR descriptions: lead with the user-visible problem and include runnable repros / SQL (observed vs expected).
+
+## Autonomy
+
+- Act autonomously on verified local and own-PR work; ask before force-pushes, editing others' PRs, destructive deletes, or merging unless authorized.
+
 ## Worktrees
 
 - Use the current checkout for sequential work when its branch, changes, and active processes are compatible. Create a separate checkout only when concurrent writers need exclusive files, an existing checkout must be preserved, or work needs an independent pinned branch or revision.
